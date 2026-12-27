@@ -1,0 +1,1 @@
+Project check-in, 5 January 2027. Phuti will finish the login error tests by 7 January 2027. Lerato will review the README by 8 January 2027. We agreed the app must keep API keys out of GitHub.
