@@ -35,8 +35,4 @@ The application targets local development with Node.js 24.x. SQLite avoids a sep
 
 ## Provider and safety boundary
 
-The verified local model configuration is `gemini-3.5-flash-lite`; model availability and quotas remain account-dependent. The provider requests structured JSON, uses a bounded timeout and avoids automatic retries. Zod rejects invalid model output before it reaches the review workflow. Pasted notes are untrusted content, and the provider cannot execute app actions or write to storage.
-
-## Hosting and security boundary
-
-SQLite is selected for a local demo, not assumed durable on an ephemeral serverless filesystem. The MVP has no authentication or user isolation. Before public service exposure, protect every read and mutation route, add access control and abuse/rate controls, require HTTPS, restrict ingress, and design persistent storage, backup and recovery. No cloud deployment is part of this project.
+The verified local model configuration is `gemini-3.5-flash-lite`; model availability and quotas remain account-dependent. The provider requests structured JSON, uses a bounded timeout and avoids automatic retries. Zod rejects invalid model json output before it reaches the review workflow. Pasted notes are untrusted content, and the provider cannot execute app actions or write to storage.

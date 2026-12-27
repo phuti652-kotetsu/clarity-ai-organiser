@@ -15,7 +15,7 @@ Primary user: one local personal user. No accounts, collaboration, email/calenda
 - FR-06 Task management: edit title/owner/date/priority; mark complete and reopen; delete with confirmation.
 - FR-07 Source: open originating note from each AI-derived task; preserve original input unmodified.
 - FR-08 Failure handling: AI unavailable, invalid model response, network failure and ambiguous content must produce actionable messages without losing typed notes.
-- FR-09 Local-first demo: local setup documented and repeatable; a live link is optional if local run instructions are clear.
+
 
 ## Non-functional requirements
 - NFR-01 Secrets server-side only; `.env*` ignored except `.env.example`; never print secrets in logs.
