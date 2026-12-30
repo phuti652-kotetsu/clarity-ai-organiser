@@ -1,9 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 48" role="img" aria-labelledby="title">
-  <title id="title">Clarity</title>
-  <rect x="2" y="2" width="44" height="44" rx="13" fill="#E7EFE9"/>
-  <g fill="none" stroke="#2D563F" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 58" role="img" aria-labelledby="title desc">
+  <title id="title">Clarity — Your AI Organiser</title>
+  <desc id="desc">Clarity logo with the tagline Your AI Organiser</desc>
+  <rect x="2" y="7" width="44" height="44" rx="13" fill="#E7EFE9"/>
+  <g fill="none" stroke="#2D563F" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" transform="translate(0 5)">
     <path d="M12 14h22M12 22h15M12 30h10"/>
     <path d="m27 32 4.5 4.5L40 25"/>
   </g>
-  <text x="58" y="34" fill="#2D563F" font-family="Arial, Helvetica, sans-serif" font-size="29" font-weight="700">Clarity</text>
+  <text x="58" y="30" fill="#2D563F" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700">Clarity</text>
+  <text x="59" y="46" fill="#2D563F" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="0.6">Your AI Organiser</text>
 </svg>

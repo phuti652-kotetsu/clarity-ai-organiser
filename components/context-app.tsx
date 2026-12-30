@@ -306,25 +306,22 @@ export default function ContextApp() {
     <div className="min-h-screen bg-[#f7f8f6] text-[#202622]">
       <header className="border-b border-[#e4e8e4] bg-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-          <div className="flex w-fit flex-col items-start">
+          <div className="flex w-fit items-center">
             <button
               type="button"
               aria-label="Clarity home"
-              className="flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#426c55]"
+              className="flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#426c55]"
               onClick={() => setArea("workspace")}
             >
               <Image
                 src="/clarity-logo.svg"
                 alt=""
-                width={184}
-                height={48}
+                width={160}
+                height={58}
                 priority
-                className="h-10 w-auto"
+                className="h-14 w-auto"
               />
             </button>
-            <span className="ml-12 font-sans text-[11px] font-medium leading-4 tracking-[0.02em] text-[#2D563F]">
-              Your AI Organiser
-            </span>
           </div>
           <nav
             aria-label="Primary navigation"
@@ -902,11 +899,13 @@ function Capture({
   const [newProjectName, setNewProjectName] = useState("");
   const [creatingProject, setCreatingProject] = useState(false);
   const [projectBusy, setProjectBusy] = useState(false);
+  const [reviewScrollTrigger, setReviewScrollTrigger] = useState(0);
   const analysisSequence = useRef(0);
   const activeAnalysis = useRef<{
     id: number;
     controller: AbortController;
   } | null>(null);
+  const reviewSectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(
     () => () => {
@@ -916,6 +915,14 @@ function Capture({
     },
     [],
   );
+
+  useEffect(() => {
+    if (reviewScrollTrigger === 0) return;
+    reviewSectionRef.current?.scrollIntoView?.({
+      behavior: "smooth",
+      block: "start",
+    });
+  }, [reviewScrollTrigger]);
 
   const analyse = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -962,6 +969,7 @@ function Capture({
           priority: "normal",
         })),
       );
+      setReviewScrollTrigger((trigger) => trigger + 1);
     } catch (analysisError) {
       if (id !== analysisSequence.current) return;
       if (controller.signal.aborted) {
@@ -1200,8 +1208,9 @@ function Capture({
 
       {actions !== null && (
         <section
+          ref={reviewSectionRef}
           aria-labelledby="review-title"
-          className="mt-10 border-t border-[#dce2dc] pt-7"
+          className="mt-10 scroll-mt-6 border-t border-[#dce2dc] pt-7"
         >
           <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>

@@ -113,6 +113,31 @@ describe("capture and review workflow", () => {
     });
   });
 
+  it("scrolls the review summary into view when analysis returns", async () => {
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    try {
+      await analyseFixture();
+      const reviewSection = screen
+        .getByRole("heading", { name: "Review before saving" })
+        .closest("section");
+
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      expect(scrollIntoView.mock.contexts[0]).toBe(reviewSection);
+      expect(scrollIntoView).toHaveBeenCalledWith({
+        behavior: "smooth",
+        block: "start",
+      });
+
+      fireEvent.change(screen.getByLabelText("Action title"), {
+        target: { value: "Updated action title" },
+      });
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    } finally {
+      Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+    }
+  });
+
   it("saves a note with zero actions when analysis finds no tasks", async () => {
     analysisResponse = { summary: "A useful note without follow-up.", actions: [] };
     await analyseFixture();
